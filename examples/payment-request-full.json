@@ -1,0 +1,7 @@
+{
+  "amount": 50.50,
+  "currency": "EUR",
+  "paymentSource": "tok_visa_123",
+  "description": "Premium subscription",
+  "customerId": "cust_4455"
+}

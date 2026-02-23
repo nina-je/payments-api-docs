@@ -1,0 +1,147 @@
+openapi: 3.0.3
+info:
+  title: Payments API
+  description: >
+    This is a fictional API project created for my technical writing portfolio.
+  version: 1.0.0
+
+servers:
+  - url: https://api.test.payments.com/v1
+    description: Sandbox (test) environment
+  - url: https://api.payments.com/v1
+    description: Production environment
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+
+  schemas:
+    # --- Request ---
+    PaymentRequest:
+      type: object
+      required:
+        - amount
+        - currency
+        - paymentSource
+      properties:
+        amount:
+          type: number
+          format: float
+          description: Payment amount with two decimal places.
+          example: 50.50
+        currency:
+          type: string
+          description: ISO 4217 currency code.
+          example: EUR
+        paymentSource:
+          type: string
+          description: Tokenized payment source (e.g., card token).
+          example: tok_visa_123
+        customerId:
+          type: string
+          description: Unique identifier for the customer.
+          example: cust_4455
+        description:
+          type: string
+          description: Optional description of the transaction.
+          example: Premium subscription
+
+    # --- Response ---
+    PaymentResponse:
+      type: object
+      required:
+        - paymentId
+        - status
+        - amount
+        - currency
+        - createdAt
+      properties:
+        paymentId:
+          type: string
+          description: Unique payment identifier.
+          example: pay_98765XYZ
+        status:
+          type: string
+          enum: [pending, succeeded, failed]
+          description: Current payment status.
+          example: pending
+        amount:
+          type: number
+          format: float
+          example: 50.50
+        currency:
+          type: string
+          example: EUR
+        customerId:
+          type: string
+          example: cust_4455
+        createdAt:
+          type: string
+          format: date-time
+          example: "2026-02-11T14:00:00Z"
+
+    # --- Errors ---
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - code
+            - message
+          properties:
+            code:
+              type: string
+              description: Short error identifier.
+              example: card_expired
+            message:
+              type: string
+              description: Human-readable error message.
+              example: Your transaction was declined because your card expired.
+            param:
+              type: string
+              description: The parameter that caused the error.
+              example: paymentSource
+
+paths:
+  /payments:
+    post:
+      summary: Create a payment
+      description: Initiates a payment transaction between the client and external financial systems.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentRequest'
+      responses:
+        '201':
+          description: Payment initiated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResponse'
+        '400':
+          description: Bad request - validation error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '402':
+          description: Payment required - card declined or insufficient funds.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'

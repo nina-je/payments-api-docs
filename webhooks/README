@@ -1,0 +1,5 @@
+# Webhooks
+
+The Payments API can notify your system that an event happened because due to the asynchronous nature of the payment process, your system cannot immediately know the final payment status.
+
+For more information please check out the [Payments API webhook docs](https://github.com/nina-je/payments-api-webhooks-docs).

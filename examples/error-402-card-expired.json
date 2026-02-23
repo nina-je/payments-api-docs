@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "card_expired",
+    "message": "Your transaction was declined because your card expired. Please use a valid card and try again.",
+    "param": "paymentSource"
+  }
+}

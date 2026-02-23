@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "internal_server_error",
+    "message": "An unexpected error occurred on our end. Please try again later."
+  }
+}

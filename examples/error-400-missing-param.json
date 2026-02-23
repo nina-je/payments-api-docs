@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "missing_required_param",
+    "message": "The 'amount' field is required but was not provided.",
+    "param": "amount"
+  }
+}

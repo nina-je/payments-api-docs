@@ -1,0 +1,8 @@
+{
+  "paymentId": "pay_98765XYZ",
+  "status": "failed",
+  "amount": 50.50,
+  "currency": "EUR",
+  "customerId": "cust_4455",
+  "createdAt": "2026-02-13T12:15:00Z"
+}

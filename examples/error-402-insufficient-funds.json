@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "insufficient_funds",
+    "message": "Your transaction was declined due to insufficient funds. Please check your ballance and try again.",
+    "param": "paymentSource"
+  }
+}
